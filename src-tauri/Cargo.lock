@@ -315,7 +315,7 @@ dependencies = [
  "serde",
  "serde_json",
  "similar",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
@@ -371,7 +371,7 @@ dependencies = [
  "tauri-build",
  "tauri-plugin-log",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
