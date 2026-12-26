@@ -110,7 +110,7 @@ Agentes y tareas programadas se muestran, pero de solo lectura.
 
 ## Desarrollo
 
-Requiere: Rust estable (toolchain MSVC en Windows), Node 20+, y en Windows los
+Requiere: Rust estable (toolchain MSVC en Windows), Node 24 (24.15 o más), y en Windows los
 Build Tools de Visual Studio (MSVC) + el WebView2 Runtime.
 
 ```bash
