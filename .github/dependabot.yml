@@ -1,0 +1,65 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      # `tauri build` stops when these and the `tauri` crate are on different minor
+      # versions, and only release tags run it: CI stays green with one side behind.
+      # Merge this group together with the `tauri` group of cargo.
+      tauri-npm:
+        patterns:
+          - "@tauri-apps/*"
+      # No majors: one that cannot go in yet would hold back the rest.
+      dev-dependencies:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  # Two workspaces with a lockfile each: cf-core at the root and the app in src-tauri.
+  - package-ecosystem: cargo
+    directories:
+      - /
+      - /src-tauri
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      # Tauri's crates ask for each other by minor version, so they move together,
+      # majors included. See the note in `tauri-npm`.
+      tauri:
+        patterns:
+          - tauri
+          - "tauri-*"
+      # Everything here ends up in one app, not in a published library, so runtime and
+      # test crates travel together. For Cargo, a new 0.x minor counts as a major.
+      cargo-minor-patch:
+        update-types:
+          - minor
+          - patch
+      cargo-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
